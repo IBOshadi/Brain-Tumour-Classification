@@ -120,6 +120,7 @@ def main():
     def objective(trial):
         _set_seed(args.seed)
         trial_config = copy.deepcopy(base_config)
+        trial_config["seed"] = args.seed
         _suggest_parameters(trial, trial_config)
         trial_config["trainer"]["epochs"] = args.epochs
         trial_config["trainer"]["save_period"] = args.epochs + 1

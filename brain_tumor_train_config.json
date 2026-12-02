@@ -1,5 +1,6 @@
 {
     "name": "brain-tumor",
+    "seed": 42,
     "n_gpu": 1,
     "arch": {
         "type": "ResNet18",

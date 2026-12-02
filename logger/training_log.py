@@ -8,6 +8,7 @@ TRAINING_LOG_FIELDS = [
     'recorded_at',
     'run_type',
     'run_id',
+    'seed',
     'experiment_name',
     'architecture',
     'freeze_strategy',

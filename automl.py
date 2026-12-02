@@ -178,6 +178,7 @@ def main():
     def objective(trial):
         _set_seed(args.seed)
         trial_config = copy.deepcopy(base_config)
+        trial_config["seed"] = args.seed
         _suggest_training_parameters(
             trial,
             trial_config,

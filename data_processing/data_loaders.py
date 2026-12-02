@@ -12,6 +12,7 @@ from .auto_augment import ImageNetAutoAugment
 import numpy as np
 
 from base import BaseDataLoader
+from utils.reproducibility import seed_worker
 
 
 # class CarsDataset(Dataset):
@@ -109,6 +110,7 @@ class BrainMRIDataLoader(DataLoader):
         validation_split=0.0,
         num_workers=0,
         weighted_sampling=False,
+        seed=42,
     ):
         if mode not in {"train", "validation", "test"}:
             raise ValueError("BrainMRIDataLoader mode must be train, validation, or test.")
@@ -184,7 +186,9 @@ class BrainMRIDataLoader(DataLoader):
         self.validation_split = validation_split
         self.shuffle = shuffle
         self.num_workers = num_workers
+        self.seed = seed
         self.class_to_idx = self.dataset.class_to_idx
+        loader_generator = torch.Generator().manual_seed(seed)
         sampler = None
         if mode == "train" and weighted_sampling:
             class_counts = np.bincount(self.dataset.targets, minlength=len(self.dataset.classes))
@@ -193,6 +197,7 @@ class BrainMRIDataLoader(DataLoader):
                 weights=torch.DoubleTensor(sample_weights),
                 num_samples=len(sample_weights),
                 replacement=True,
+                generator=torch.Generator().manual_seed(seed + 1),
             )
 
         super().__init__(
@@ -201,6 +206,8 @@ class BrainMRIDataLoader(DataLoader):
             shuffle=shuffle if sampler is None else False,
             sampler=sampler,
             num_workers=num_workers,
+            worker_init_fn=seed_worker,
+            generator=loader_generator,
         )
 
     def split_validation(self):
@@ -211,4 +218,6 @@ class BrainMRIDataLoader(DataLoader):
             batch_size=self.batch_size,
             shuffle=False,
             num_workers=self.num_workers,
+            worker_init_fn=seed_worker,
+            generator=torch.Generator().manual_seed(self.seed + 2),
         )

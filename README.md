@@ -114,6 +114,8 @@ Train a selected architecture:
 python train.py -c brain_tumor_train_config.json --arch ResNet18
 ```
 
+Training defaults to seed `42`, seeds Python, NumPy, PyTorch, data-loader workers, and weighted sampling, and requests deterministic PyTorch operations. Override it with `--seed`; unsupported nondeterministic operations raise an error. Reproducing identical results still requires the same dataset files and split, configuration, pretrained weights, software versions, and hardware.
+
 Supported architecture overrides:
 
 ```text

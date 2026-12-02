@@ -117,6 +117,7 @@ class BaseTrainer:
             'recorded_at': datetime.now().astimezone().isoformat(timespec='seconds'),
             'run_type': 'training',
             'run_id': str(Path(self.checkpoint_dir)),
+            'seed': run_metadata['seed'],
             'experiment_name': run_metadata['experiment_name'],
             'architecture': run_metadata['arch'],
             'freeze_strategy': run_metadata['freeze_strategy'],
@@ -168,6 +169,7 @@ class BaseTrainer:
         run_metadata = {
             'commit_hash': commit_hash,
             'git_dirty_at_start': None if git_status is None else bool(git_status),
+            'seed': self.config.config.get('seed', 42),
             'experiment_name': self.config.config.get('name'),
             'arch': self.config.config.get('arch', {}).get('type'),
             'freeze_strategy': self.config.config.get('freeze_strategy', 'none'),
@@ -283,6 +285,7 @@ class BaseTrainer:
             'recorded_at': datetime.now().astimezone().isoformat(timespec='seconds'),
             'run_type': 'training_summary',
             'run_id': str(Path(self.checkpoint_dir)),
+            'seed': run_metadata['seed'],
             'experiment_name': run_metadata['experiment_name'],
             'architecture': run_metadata['arch'],
             'freeze_strategy': run_metadata['freeze_strategy'],

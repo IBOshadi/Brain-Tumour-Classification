@@ -8,9 +8,13 @@ import model.model as module_arch
 from model.freeze import apply_freeze_strategy
 from parse_config import ConfigParser
 from trainer import Trainer
+from utils.reproducibility import set_reproducible
 
 
 def main(config, trial=None):
+    seed = config.config.get('seed', 42)
+    set_reproducible(seed)
+    config.config['data_processing']['args']['seed'] = seed
     logger = config.get_logger('train')
 
     # setup data_processing instances
@@ -90,6 +94,7 @@ if __name__ == '__main__':
         CustomArgs(['--lr', '--learning_rate'], type=float, target=('optimizer', 'args', 'lr')),
         CustomArgs(['--bs', '--batch_size'], type=int, target=('data_processing', 'args', 'batch_size')),
         CustomArgs(['--arch', '--architecture'], type=str, target=('arch', 'type')),
+        CustomArgs(['--seed'], type=int, target=('seed',)),
     ]
     config = ConfigParser(args, options)
     if config['arch']['type'] not in module_arch.__all__:
